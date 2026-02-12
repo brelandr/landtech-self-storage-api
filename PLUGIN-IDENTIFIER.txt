@@ -1,0 +1,16 @@
+⚠️ FREE PLUGIN VERSION ⚠️
+
+You are currently working on the FREE version of Self Storage API.
+
+Plugin Details:
+- Plugin Name: Self Storage API
+- Main File: self-storage-api.php
+- Directory: Self-Storage-API
+- Text Domain: self-storage-api
+
+⚠️ DO NOT confuse this with the PREMIUM version located at:
+   Self-Storage-API-Premium
+
+The premium version has different features and licensing.
+Always verify which plugin you are editing before making changes!
+

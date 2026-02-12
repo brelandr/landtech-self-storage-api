@@ -1,0 +1,8 @@
+# Dependencies
+/vendor/
+
+# IDE and tooling
+.vscode/
+.cursorrules
+*.log
+.DS_Store

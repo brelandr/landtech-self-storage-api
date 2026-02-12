@@ -1,0 +1,81 @@
+/**
+ * Frontend styles for Self Storage API
+ */
+
+.self-storage-api-location,
+.self-storage-api-units {
+	margin: 20px 0;
+}
+
+.self-storage-api-location-title,
+.self-storage-api-units-title {
+	margin-bottom: 15px;
+}
+
+.self-storage-api-address {
+	margin: 10px 0;
+}
+
+.self-storage-api-phone {
+	margin: 10px 0;
+}
+
+.self-storage-api-hours {
+	margin: 15px 0;
+}
+
+.self-storage-api-hours ul {
+	list-style: none;
+	padding-left: 0;
+}
+
+.self-storage-api-hours li {
+	margin: 5px 0;
+}
+
+.self-storage-api-units-grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 250px, 1fr ) );
+	gap: 20px;
+	margin-top: 20px;
+}
+
+.self-storage-api-unit-card {
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	padding: 15px;
+	background: #fff;
+}
+
+.self-storage-api-unit-card h3 {
+	margin-top: 0;
+}
+
+.self-storage-api-unit-price {
+	font-size: 1.2em;
+	color: #2271b1;
+	margin: 10px 0;
+}
+
+.self-storage-api-error {
+	background: #f8d7da;
+	border: 1px solid #f5c6cb;
+	color: #721c24;
+	padding: 15px;
+	border-radius: 4px;
+	margin: 20px 0;
+}
+
+.self-storage-api-upgrade-notice {
+	text-align: center;
+}
+
+.self-storage-api-upgrade-notice a {
+	font-weight: bold;
+}
+
+@media ( max-width: 768px ) {
+	.self-storage-api-units-grid {
+		grid-template-columns: 1fr;
+	}
+}
