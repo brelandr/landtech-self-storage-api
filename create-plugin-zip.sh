@@ -2,18 +2,24 @@
 # =============================================================================
 # Create WordPress.org Plugin Submission Zip
 # =============================================================================
-# Run this script from the plugin root directory (e.g. Self-Storage-API).
+# Plugin: LandTech Self Storage API
+# Slug:   landtech-self-storage-api
+# 
+# Run this script from the plugin root directory.
 # Produces a zip with one root folder (plugin slug) and no restricted/hidden
 # or development-only files.
 # =============================================================================
 
 set -e
 
+# Avoid macOS AppleDouble / resource-fork files polluting the staging copy.
+export COPYFILE_DISABLE=1
+
 # Plugin root = directory where this script lives.
 PLUGIN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_DIR="$(basename "$PLUGIN_ROOT")"
 
-# Zip name and root folder: all lowercase, spaces to hyphens (e.g. Self-Storage-API -> self-storage-api).
+# Zip name and root folder: all lowercase, spaces to hyphens (matches WordPress.org slug, e.g. landtech-self-storage-api).
 SLUG="$(echo "$PLUGIN_DIR" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')"
 ZIP_NAME="${SLUG}.zip"
 OUTPUT_ZIP="${PLUGIN_ROOT}/../${ZIP_NAME}"
@@ -38,9 +44,16 @@ rsync -a --exclude='.cursorrules' --exclude='.cursor/' --exclude='.git/' --exclu
   --exclude='PLUGIN-IDENTIFIER.txt' \
   "${PLUGIN_ROOT}/" "${TEMP_DIR}/${SLUG}/"
 
+# Strip stray Finder / AppleDouble junk before archiving.
+find "${TEMP_DIR}/${SLUG}" -name '.DS_Store' -delete 2>/dev/null || true
+find "${TEMP_DIR}/${SLUG}" -name '._*' -delete 2>/dev/null || true
+
 # Create zip with lowercase root folder.
+# IMPORTANT: zip -r updates an existing archive and does NOT remove old paths.
+# Always remove a previous zip so stale .git / vendor / dev files cannot persist.
 cd "$TEMP_DIR"
-zip -r "$OUTPUT_ZIP" "$SLUG" -q
+rm -f "$OUTPUT_ZIP"
+zip -r "$OUTPUT_ZIP" "$SLUG" -q -x "*.DS_Store" "*__MACOSX*" "*/._*" "*.sh" "*.md"
 
 # Remove temp dir.
 rm -rf "$TEMP_DIR"
@@ -51,7 +64,7 @@ echo ""
 echo "Verify contents (no .cursorrules, .git, vendor, etc.):"
 unzip -l "$OUTPUT_ZIP" | head -30
 echo ""
-if unzip -l "$OUTPUT_ZIP" | grep -qE '(\.cursorrules|/\.git/|/vendor/|\.DS_Store)'; then
+if unzip -l "$OUTPUT_ZIP" | grep -qE '(\.cursorrules|/\.git/|/vendor/|\.DS_Store|__MACOSX|/\.vscode/|PLUGIN-IDENTIFIER\.txt|composer\.(json|lock)|\.sh$|phpcs\.xml)'; then
   echo "WARNING: Zip may contain excluded files. Review the list above."
 else
   echo "OK: No excluded patterns found in zip."

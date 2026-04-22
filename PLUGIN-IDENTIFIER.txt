@@ -1,12 +1,13 @@
 ⚠️ FREE PLUGIN VERSION ⚠️
 
-You are currently working on the FREE version of Self Storage API.
+You are currently working on the FREE version of LandTech Self Storage API.
 
 Plugin Details:
-- Plugin Name: Self Storage API
-- Main File: self-storage-api.php
-- Directory: Self-Storage-API
-- Text Domain: self-storage-api
+- Plugin Name: LandTech Self Storage API
+- Main File: landtech-self-storage-api.php
+- Directory: landtech-self-storage-api
+- Text Domain: landtech-self-storage-api
+- WordPress.org Slug: landtech-self-storage-api
 
 ⚠️ DO NOT confuse this with the PREMIUM version located at:
    Self-Storage-API-Premium

@@ -1,28 +1,28 @@
 /**
- * Admin styles for Self Storage API
+ * Admin styles for LandTech Self Storage API
  */
 
-.self-storage-api-upgrade-banner {
+.landtech-selfstorage-upgrade-banner {
 	max-width: 800px;
 }
 
-.self-storage-api-upgrade-banner ul {
+.landtech-selfstorage-upgrade-banner ul {
 	margin: 10px 0;
 }
 
-#self-storage-api-test-result {
+#landtech-selfstorage-test-result {
 	margin-top: 15px;
 	padding: 10px;
 	border-radius: 4px;
 }
 
-#self-storage-api-test-result.success {
+#landtech-selfstorage-test-result.success {
 	background: #d4edda;
 	border: 1px solid #c3e6cb;
 	color: #155724;
 }
 
-#self-storage-api-test-result.error {
+#landtech-selfstorage-test-result.error {
 	background: #f8d7da;
 	border: 1px solid #f5c6cb;
 	color: #721c24;

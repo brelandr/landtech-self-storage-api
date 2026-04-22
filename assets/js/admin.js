@@ -1,5 +1,5 @@
 /**
- * Admin JavaScript for Self Storage API
+ * Admin JavaScript for LandTech Self Storage API
  */
 (function($) {
 	'use strict';
@@ -7,7 +7,7 @@
 	$(document).ready(function() {
 		// Handle test connection button
 		$('form').on('submit', function(e) {
-			if ($(this).find('input[name="self_storage_api_test_connection"]').length) {
+			if ($(this).find('input[name="landtech_selfstorage_test_connection"]').length) {
 				e.preventDefault();
 				testApiConnection();
 			}
@@ -18,15 +18,15 @@
 	 * Test API connection via AJAX
 	 */
 	function testApiConnection() {
-		var $result = $('#self-storage-api-test-result');
-		$result.html('<p>' + selfStorageApiAdmin.testing + '</p>').removeClass('success error').show();
+		var $result = $('#landtech-selfstorage-test-result');
+		$result.html('<p>' + landtechSelfStorageAdmin.testing + '</p>').removeClass('success error').show();
 
 		$.ajax({
-			url: selfStorageApiAdmin.ajaxurl,
+			url: landtechSelfStorageAdmin.ajaxurl,
 			type: 'POST',
 			data: {
-				action: 'self_storage_api_test_connection',
-				nonce: selfStorageApiAdmin.nonce
+				action: 'landtech_selfstorage_test_connection',
+				nonce: landtechSelfStorageAdmin.nonce
 			},
 			success: function(response) {
 				if (response.success) {
@@ -36,7 +36,7 @@
 				}
 			},
 			error: function() {
-				$result.removeClass('success').addClass('error').html('<p>' + selfStorageApiAdmin.error + '</p>');
+				$result.removeClass('success').addClass('error').html('<p>' + landtechSelfStorageAdmin.error + '</p>');
 			}
 		});
 	}
