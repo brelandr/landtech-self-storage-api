@@ -49,6 +49,9 @@ rsync -a --delete \
   --exclude='*.log' --exclude='.cache/' --exclude='dist/' --exclude='build/' \
   --exclude='composer.json' --exclude='composer.lock' --exclude='package.json' --exclude='package-lock.json' \
   --exclude='PLUGIN-IDENTIFIER.txt' \
+  --exclude='.landtech-shared-secret.local' \
+  --exclude='.woo-rest-credentials.local' \
+  --exclude='.github-pat.local' \
   "${PLUGIN_ROOT}/" "${SVN_DIR}/trunk/"
 
 # Copy trunk to tags/1.0.0 for the release

@@ -1,8 +1,5 @@
-# Dependencies
-/vendor/
-
-# IDE and tooling
-.vscode/
-.cursorrules
-*.log
-.DS_Store
+# Local build / credential files (never commit)
+.landtech-shared-secret.local
+.woo-rest-credentials.local
+.github-pat.local
+*.zip
