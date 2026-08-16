@@ -3,7 +3,7 @@
  * Plugin Name: LandTech Self Storage API
  * Plugin URI: https://wordpress.org/plugins/landtech-self-storage-api/
  * Description: Integrate with the WebSelfStorage API (U-Haul Self-Storage Affiliate Network) to display storage facility information and available units on your WordPress site. Perfect for self storage facility website owners.
- * Version: 1.0.1
+ * Version: 1.0.3
  * Author: Randy Breland (Land Tech Web Designs, Corp)
  * Author URI: https://landtechwebdesigns.com
  * Contributors: brelandr
@@ -12,8 +12,8 @@
  * Text Domain: landtech-self-storage-api
  * Domain Path: /languages
  * Requires at least: 5.0
- * Requires PHP: 7.2
- * Tested up to: 6.9
+ * Requires PHP: 7.4
+ * Tested up to: 7.1
  *
  * @package LandTech_Self_Storage_API
  */
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.1' );
+define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.3' );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_FILE', __FILE__ );
@@ -95,6 +95,19 @@ class LandTech_Self_Storage_API {
 		new LandTech_SelfStorage_Shortcodes();
 		new LandTech_WSS_API_Shortcodes();
 	}
+}
+
+/**
+ * Whether Self Storage API Premium is active (no hard dependency on Premium classes).
+ *
+ * @return bool
+ */
+function landtech_selfstorage_is_premium_active() {
+	if ( ! function_exists( 'is_plugin_active' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	return is_plugin_active( 'self-storage-api-premium/self-storage-api-premium.php' );
 }
 
 /**

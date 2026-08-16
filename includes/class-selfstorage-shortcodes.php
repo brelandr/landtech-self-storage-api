@@ -95,8 +95,9 @@ class LandTech_SelfStorage_Shortcodes {
 			);
 		}
 
-		// Add upgrade notice.
-		$output .= $this->render_upgrade_notice();
+		if ( ! landtech_selfstorage_is_premium_active() ) {
+			$output .= $this->render_upgrade_notice();
+		}
 
 		return $output;
 	}
@@ -147,7 +148,7 @@ class LandTech_SelfStorage_Shortcodes {
 			)
 		);
 
-		if ( 'true' === $atts['show_upgrade'] ) {
+		if ( 'true' === $atts['show_upgrade'] && ! landtech_selfstorage_is_premium_active() ) {
 			$output .= $this->render_upgrade_notice();
 		}
 

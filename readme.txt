@@ -2,9 +2,9 @@
 Contributors: brelandr
 Tags: self storage, api, landtech, automation, facility management
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.0.1
-Requires PHP: 7.2
+Tested up to: 7.1
+Stable tag: 1.0.3
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,8 +54,8 @@ For reservation forms, multi-facility support, waiting lists, analytics, advance
 
 = Requirements =
 
-* **WordPress:** 5.0 or higher (tested up to 7.0).
-* **PHP:** 7.2 or higher (matches plugin header).
+* **WordPress:** 5.0 or higher (tested up to 7.1).
+* **PHP:** 7.4 or higher (aligns with WordPress 7.0 minimum supported PHP; 8.3+ recommended).
 * **Hosting:** Outbound **HTTPS** requests must be allowed so WordPress can call `api.webselfstorage.com` (the plugin uses `wp_remote_get` / `wp_remote_post`, not raw cURL).
 * **Credentials:** A valid **WebSelfStorage API key** and your facility **Entity ID** (from your storage network or U-Haul Self-Storage Affiliate Network account).
 
@@ -116,6 +116,14 @@ Example: `[landtech_self_storage show_location="true" show_units="true"]`
 
 = Changelog =
 
+= 1.0.3 =
+* Hide “Want More Features?” upsell on `[landtech_self_storage]` and `[landtech_wss_movein show_upgrade="true"]` when Self Storage API Premium is active.
+* Align plugin header **Tested up to** with readme (**7.1**).
+
+= 1.0.2 =
+* Declares WordPress **7.0** compatibility (`Tested up to`) after testing on WordPress 7.0.
+* Raises minimum **PHP** to **7.4** to align with WordPress 7.0 (PHP 7.2 and 7.3 no longer supported by core). No functional/plugin logic changes in this release.
+
 = 1.0.1 =
 * Documentation: language support and translation paths for the free plugin; what Premium adds (bundled locales, RTL, in-product help). Version bump to sync readme with WordPress.org and Git.
 
@@ -128,6 +136,12 @@ Example: `[landtech_self_storage show_location="true" show_units="true"]`
 * Shortcode support for displaying facility information
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Hides the free-plugin upsell when Premium is installed. Recommended for all Premium customers still seeing “Want More Features?”
+
+= 1.0.2 =
+Compatibility metadata: WordPress 7.0 tested; minimum PHP is now 7.4 (required for sites running WordPress 7.0+). Update if you are on PHP 7.4 or newer.
 
 = 1.0.1 =
 Documentation update: explains translation-ready free plugin and Premium language packs. No functional API changes; safe to update from 1.0.0.

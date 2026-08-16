@@ -17,7 +17,7 @@ PLUGIN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SLUG="landtech-self-storage-api"
 SVN_URL="https://plugins.svn.wordpress.org/${SLUG}"
 SVN_DIR="$(dirname "$PLUGIN_ROOT")/${SLUG}-svn"
-VERSION="1.0.1"
+VERSION="1.0.3"
 
 echo "Plugin root: ${PLUGIN_ROOT}"
 echo "SVN URL:    ${SVN_URL}"
