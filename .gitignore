@@ -1,5 +1,14 @@
+# WordPress / dev
+.DS_Store
+Thumbs.db
+vendor/
+node_modules/
+.vscode/
+.idea/
+.cursorrules
+*.zip
+
 # Local build / credential files (never commit)
 .landtech-shared-secret.local
 .woo-rest-credentials.local
 .github-pat.local
-*.zip

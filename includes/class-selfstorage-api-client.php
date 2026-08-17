@@ -2,8 +2,7 @@
 /**
  * API Client for WebSelfStorage API
  *
- * API Version: v3 (API 2.7)
- * All endpoints use /v3/ in the URL path
+ * API Version: v3 or v4 (configurable via landtech_selfstorage_get_wss_api_version()).
  *
  * @package LandTech_Self_Storage_API
  */
@@ -123,12 +122,35 @@ class LandTech_SelfStorage_API_Client {
 	}
 
 	/**
-	 * Test API connection (default v3).
+	 * Active WSS path version for non-probe requests.
+	 *
+	 * @return string `v3` or `v4`.
+	 */
+	private function get_wss_api_version_for_request() {
+		if ( function_exists( 'landtech_selfstorage_get_wss_api_version' ) ) {
+			return landtech_selfstorage_get_wss_api_version();
+		}
+		return 'v3';
+	}
+
+	/**
+	 * Build a versioned API path (e.g. `/v4/location/123`).
+	 *
+	 * @param string $relative Path after version segment.
+	 * @return string
+	 */
+	private function api_path( $relative ) {
+		$relative = ltrim( (string) $relative, '/' );
+		return '/' . $this->get_wss_api_version_for_request() . '/' . $relative;
+	}
+
+	/**
+	 * Test API connection (uses configured WSS API version).
 	 *
 	 * @return array Response data.
 	 */
 	public function test_connection() {
-		return $this->test_api_version( 'v3' );
+		return $this->test_api_version( $this->get_wss_api_version_for_request() );
 	}
 
 	/**
@@ -179,7 +201,7 @@ class LandTech_SelfStorage_API_Client {
 	 * @return array Response data.
 	 */
 	public function get_locations() {
-		return $this->make_request( '/v3/locations' );
+		return $this->make_request( $this->api_path( 'locations' ) );
 	}
 
 	/**
@@ -255,7 +277,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/location/' . rawurlencode( $entity ) );
+		return $this->make_request( $this->api_path( 'location/' . rawurlencode( $entity ) ) );
 	}
 
 	/**
@@ -277,7 +299,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/movein/' . rawurlencode( $entity ) );
+		return $this->make_request( $this->api_path( 'movein/' . rawurlencode( $entity ) ) );
 	}
 
 	/**
@@ -299,7 +321,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/location/' . rawurlencode( $entity ) . '/rentroll' );
+		return $this->make_request( $this->api_path( 'location/' . rawurlencode( $entity ) . '/rentroll' ) );
 	}
 
 	/**
@@ -321,7 +343,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/location/' . rawurlencode( $entity ) . '/waitinglist' );
+		return $this->make_request( $this->api_path( 'location/' . rawurlencode( $entity ) . '/waitinglist' ) );
 	}
 
 	/**
@@ -343,7 +365,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/location/' . rawurlencode( $entity ) . '/reviews' );
+		return $this->make_request( $this->api_path( 'location/' . rawurlencode( $entity ) . '/reviews' ) );
 	}
 
 	/**
@@ -365,7 +387,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/location/' . rawurlencode( $entity ) . '/images' );
+		return $this->make_request( $this->api_path( 'location/' . rawurlencode( $entity ) . '/images' ) );
 	}
 
 	/**
@@ -385,7 +407,7 @@ class LandTech_SelfStorage_API_Client {
 			);
 		}
 
-		return $this->make_request( '/v3/reservation/' . rawurlencode( $entity ), 'POST', $reservation_data );
+		return $this->make_request( $this->api_path( 'reservation/' . rawurlencode( $entity ) ), 'POST', $reservation_data );
 	}
 
 	/**
@@ -407,7 +429,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		return $this->make_request( '/v3/paymentPortalUrl/' . rawurlencode( $entity ) );
+		return $this->make_request( $this->api_path( 'paymentPortalUrl/' . rawurlencode( $entity ) ) );
 	}
 
 	/**
@@ -427,7 +449,7 @@ class LandTech_SelfStorage_API_Client {
 			);
 		}
 
-		return $this->make_request( '/v3/movein/' . rawurlencode( $entity ), 'POST', $movein_data );
+		return $this->make_request( $this->api_path( 'movein/' . rawurlencode( $entity ) ), 'POST', $movein_data );
 	}
 
 	/**
@@ -496,7 +518,7 @@ class LandTech_SelfStorage_API_Client {
 			}
 		}
 
-		$endpoint = '/v3/movein/' . rawurlencode( $entity ) . '/cost';
+		$endpoint = $this->api_path( 'movein/' . rawurlencode( $entity ) . '/cost' );
 		$query_args = array(
 			'IsTaxExempt'          => 'false',
 			'TaxExemptNumber'      => 'N/A',

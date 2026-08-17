@@ -3,7 +3,7 @@
  * Plugin Name: LandTech Self Storage API
  * Plugin URI: https://wordpress.org/plugins/landtech-self-storage-api/
  * Description: Integrate with the WebSelfStorage API (U-Haul Self-Storage Affiliate Network) to display storage facility information and available units on your WordPress site. Perfect for self storage facility website owners.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: Randy Breland (Land Tech Web Designs, Corp)
  * Author URI: https://landtechwebdesigns.com
  * Contributors: brelandr
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.4' );
+define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.5' );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_FILE', __FILE__ );
@@ -46,6 +46,7 @@ function landtech_selfstorage_load_textdomain() {
 add_action( 'plugins_loaded', 'landtech_selfstorage_load_textdomain', 1 );
 
 // Include required files.
+require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/landtech-wss-api-version.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-selfstorage-api-client.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-selfstorage-admin.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-selfstorage-shortcodes.php';
@@ -149,7 +150,12 @@ function landtech_selfstorage_format_api_version_probe_admin_html( $probe ) {
 	}
 
 	if ( ! empty( $probe['v4_live'] ) ) {
-		$items[] = __( 'WebSelfStorage API v4 is live for your API key. The plugin still uses v3 paths until a future update.', 'landtech-self-storage-api' );
+		$active = function_exists( 'landtech_selfstorage_get_wss_api_version' ) ? landtech_selfstorage_get_wss_api_version() : 'v3';
+		if ( 'v4' === $active ) {
+			$items[] = __( 'WebSelfStorage API v4 is live and selected for production requests.', 'landtech-self-storage-api' );
+		} else {
+			$items[] = __( 'WebSelfStorage API v4 is live for your API key. Set v4 in Premium Reservation settings or define LANDTECH_SELFSTORAGE_WSS_API_VERSION in wp-config.php.', 'landtech-self-storage-api' );
+		}
 	} elseif ( ! empty( $probe['v3_live'] ) ) {
 		$items[] = __( 'API v3 works; v4 did not return success. Continue using v3.', 'landtech-self-storage-api' );
 	}

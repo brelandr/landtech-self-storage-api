@@ -3,7 +3,7 @@ Contributors: brelandr
 Tags: self storage, api, landtech, automation, facility management
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,30 +25,31 @@ This plugin connects to an external API to display storage facility information 
 
 == Description ==
 
-LandTech Self Storage API is a free foundation plugin that **securely connects your WordPress site to the LandTech API** for **real-time inventory updates**, **automated bookings** (when you wire forms or Premium reservation tools to the same API-backed data), and **seamless data sync** with **WebSelfStorage API v3**.
+LandTech Self Storage API is a free foundation plugin that **securely connects your WordPress site to the WebSelfStorage API** (U-Haul Self-Storage Affiliate Network) for **real-time inventory**, facility profile display, and **seamless data sync**. Production API paths can use **v3 or v4** when Premium is active (see *API version* below).
 
-Server-side requests use your **stored API key** and **Entity ID**—nothing is embedded in page source for visitors, which keeps the integration easier to rotate and audit. Display facility profile data and **move-in / availability inventory** from the vendor API on any page via shortcodes.
+Server-side requests use your **stored API key** and **Entity ID**—nothing is embedded in page source for visitors. Display facility profile data and **move-in / availability inventory** on any page via shortcodes. See **SHORTCODES.md** in the plugin folder for the full shortcode reference.
 
 = Features =
 
-* **API integration:** WebSelfStorage API v3—facility (`/v3/location`), move-in inventory (`/v3/movein`), and related calls used by the shortcodes
+* **API integration:** WebSelfStorage API — facility location, move-in inventory, and related calls used by the shortcodes (v3 or v4 paths when configured)
 * **Location display:** Address, phone, and hours from the API
 * **Available units:** Move-in inventory (pricing and specs as returned by the API)
-* **Admin:** LandTech Storage settings for API key and Entity ID; **Test Connection** to validate credentials and connectivity
-* **Shortcodes (public):** `[landtech_self_storage]`, `[landtech_wss_movein]`, `[landtech_wss_location_sizes]` (see Installation)
+* **Admin:** **LandTech Storage** settings for API key and Entity ID; **Test Connection** validates credentials and probes **v3 and v4** test endpoints
+* **Shortcodes (public):** `[landtech_self_storage]`, `[landtech_wss_movein]`, `[landtech_wss_location_sizes]` (see **SHORTCODES.md**)
 * **`[wss_api_*]` shortcodes:** Raw JSON wrappers for endpoints—for **administrators** debugging only; do not use on public pages
 * **Responsive CSS** for shortcode output
 * **Translation-ready** — text domain `landtech-self-storage-api`; default strings are English (see *Language support* below)
+* **Premium-ready:** Works alongside [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/) for reservations, multi-facility, **Gutenberg blocks**, waiting lists, and **API v4 Features** admin
 
 = Premium Version =
 
-For reservation forms, multi-facility support, waiting lists, analytics, advanced automation, and **bundled multi-language packages** (see *Language support*), see [LandTech Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/).
+For reservation forms, multi-facility support, waiting lists, **Self Storage API Gutenberg blocks** (Units, All Units, Reservation, Rental, Waiting List), **API v4 Features** admin, analytics, and **bundled multi-language packages**, see [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/).
 
 = Language support =
 
 **This free plugin** is internationalization-ready. WordPress will load a translation if you install a matching `landtech-self-storage-api-{locale}.mo` (for example in `wp-content/languages/plugins/`) or when community translations are available for this plugin on WordPress.org. The **template** for translators (`.pot`) is included under `languages/` in the plugin package.
 
-**Self Storage API Premium** adds [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/)-maintained **compiled translations** for many locales (for example German, Spanish, French, Italian, Brazilian Portuguese, and Japanese), **RTL** styles for admin and front-end, a **Language support** help document under SelfStorage → Documentation, and a much larger set of translatable admin and feature strings (reservations, waiting list, license tools, and more). **For the full translated experience across Premium features, upgrade to [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/).**
+**Self Storage API Premium** adds [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/)-maintained **compiled translations** for many locales (for example German, Spanish, French, Italian, Brazilian Portuguese, and Japanese), **RTL** styles for admin and front-end, **Self Storage API Gutenberg blocks**, **API v4 Features** admin, a **Language support** help document under SelfStorage → Documentation, and a much larger set of translatable admin and feature strings (reservations, waiting list, license tools, and more). **For the full translated experience across Premium features, upgrade to [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/).**
 
 = Installation =
 
@@ -104,7 +105,13 @@ The free version supports a single facility. For multi-facility support, please 
 
 = What API version does this use? =
 
-The plugin uses WebSelfStorage API v3 (API version 2.7).
+**Default:** WebSelfStorage API **v3**. **Test Connection** also probes **v4** (`GET /v4/test`) and reports whether v4 is live for your API key.
+
+**Switch to v4 for production requests** when using **Self Storage API Premium**: **SelfStorage → API v4 Features → API path**, or add to `wp-config.php`:
+
+`define( 'LANDTECH_SELFSTORAGE_WSS_API_VERSION', 'v4' );`
+
+The free plugin’s API client respects the shared version setting when Premium (or the constant) sets it. See **SHORTCODES.md** in this plugin folder.
 
 = How do I display facility information on my site? =
 
@@ -114,7 +121,15 @@ Use the `[landtech_self_storage]` shortcode on any page or post. You can customi
 
 Example: `[landtech_self_storage show_location="true" show_units="true"]`
 
+Full attribute list and Premium shortcode pointer: see **SHORTCODES.md** in the plugin directory (or your copy from GitHub).
+
 = Changelog =
+
+= 1.0.5 =
+* **API v4 compatibility:** Production requests can use WebSelfStorage **v3 or v4** paths. The free plugin’s API client reads the shared `selfstorage_wss_api_version` option (set in Premium **SelfStorage → API v4 Features → API path**), `LANDTECH_SELFSTORAGE_WSS_API_VERSION` in `wp-config.php`, or Premium reservation settings.
+* **Test Connection:** Reports whether v4 is live for your API key and which path version is active for production calls.
+* **Premium-ready foundation:** Documented integration with **Self Storage API Premium** Gutenberg blocks (Storage Units, All Units, Reservation, Rental, Waiting List) and the **API v4 Features** admin screen.
+* **Documentation:** **SHORTCODES.md** added; readme updated for v3/v4 switching and block editor workflow.
 
 = 1.0.4 =
 * **Test Connection** probes both GET /v3/test and GET /v4/test so you can see whether WebSelfStorage API v4 is live for your API key.
@@ -139,6 +154,9 @@ Example: `[landtech_self_storage show_location="true" show_units="true"]`
 * Shortcode support for displaying facility information
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Adds **WebSelfStorage API v4** path support when Premium (or a wp-config constant) selects v4. Required foundation for Premium **1.4.0** Gutenberg blocks and **API v4 Features**. Update before or with Premium 1.4.0.
 
 = 1.0.3 =
 Hides the free-plugin upsell when Premium is installed. Recommended for all Premium customers still seeing “Want More Features?”
