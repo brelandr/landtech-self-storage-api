@@ -3,7 +3,7 @@
  * Plugin Name: LandTech Self Storage API
  * Plugin URI: https://wordpress.org/plugins/landtech-self-storage-api/
  * Description: Integrate with the WebSelfStorage API (U-Haul Self-Storage Affiliate Network) to display storage facility information and available units on your WordPress site. Perfect for self storage facility website owners.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Randy Breland (Land Tech Web Designs, Corp)
  * Author URI: https://landtechwebdesigns.com
  * Contributors: brelandr
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.3' );
+define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.4' );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_FILE', __FILE__ );
@@ -108,6 +108,63 @@ function landtech_selfstorage_is_premium_active() {
 	}
 
 	return is_plugin_active( 'self-storage-api-premium/self-storage-api-premium.php' );
+}
+
+/**
+ * Format admin HTML for v3/v4 API version connectivity probe.
+ *
+ * @param array<string,mixed> $probe From compare_api_version_connectivity().
+ * @return string Safe HTML for admin notices / AJAX.
+ */
+function landtech_selfstorage_format_api_version_probe_admin_html( $probe ) {
+	if ( ! is_array( $probe ) ) {
+		return '';
+	}
+
+	$items = array();
+	foreach ( array( 'v3', 'v4' ) as $ver ) {
+		if ( empty( $probe[ $ver ] ) || ! is_array( $probe[ $ver ] ) ) {
+			continue;
+		}
+		$row = $probe[ $ver ];
+		if ( ! empty( $row['live'] ) ) {
+			$items[] = sprintf(
+				/* translators: 1: API version label (V3 or V4), 2: HTTP status code */
+				__( 'API %1$s: reachable (HTTP %2$d).', 'landtech-self-storage-api' ),
+				strtoupper( $ver ),
+				(int) ( $row['http_code'] ?? 0 )
+			);
+		} else {
+			$err = ( isset( $row['error'] ) && '' !== trim( (string) $row['error'] ) )
+				? (string) $row['error']
+				: __( 'not reachable', 'landtech-self-storage-api' );
+			$items[] = sprintf(
+				/* translators: 1: API version label, 2: error text, 3: HTTP status code */
+				__( 'API %1$s: %2$s (HTTP %3$d).', 'landtech-self-storage-api' ),
+				strtoupper( $ver ),
+				$err,
+				(int) ( $row['http_code'] ?? 0 )
+			);
+		}
+	}
+
+	if ( ! empty( $probe['v4_live'] ) ) {
+		$items[] = __( 'WebSelfStorage API v4 is live for your API key. The plugin still uses v3 paths until a future update.', 'landtech-self-storage-api' );
+	} elseif ( ! empty( $probe['v3_live'] ) ) {
+		$items[] = __( 'API v3 works; v4 did not return success. Continue using v3.', 'landtech-self-storage-api' );
+	}
+
+	if ( empty( $items ) ) {
+		return '';
+	}
+
+	$html = '<p><strong>' . esc_html__( 'API version probe', 'landtech-self-storage-api' ) . '</strong></p><ul>';
+	foreach ( $items as $line ) {
+		$html .= '<li>' . esc_html( $line ) . '</li>';
+	}
+	$html .= '</ul>';
+
+	return $html;
 }
 
 /**

@@ -88,10 +88,7 @@ class LandTech_SelfStorage_Admin {
 	 * @return bool
 	 */
 	private function is_self_storage_premium_active() {
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-		return is_plugin_active( 'self-storage-api-premium/self-storage-api-premium.php' );
+		return landtech_selfstorage_is_premium_active();
 	}
 
 	/**
@@ -313,7 +310,7 @@ class LandTech_SelfStorage_Admin {
 			
 			<h2><?php esc_html_e( 'Test API Connection', 'landtech-self-storage-api' ); ?></h2>
 			<p>
-				<?php esc_html_e( 'Test your API connection to ensure your credentials are working correctly.', 'landtech-self-storage-api' ); ?>
+				<?php esc_html_e( 'Test your API connection to ensure your credentials are working correctly. This also probes GET /v3/test and GET /v4/test so you can see whether WebSelfStorage API v4 is live for your key.', 'landtech-self-storage-api' ); ?>
 			</p>
 			<form method="post" action="">
 				<?php wp_nonce_field( 'landtech_selfstorage_test_connection', 'landtech_selfstorage_test_nonce' ); ?>
@@ -342,17 +339,30 @@ class LandTech_SelfStorage_Admin {
 		}
 
 		$api_client = new LandTech_SelfStorage_API_Client( $api_key, $entity_id );
-		$result     = $api_client->test_connection();
+		$probe      = $api_client->compare_api_version_connectivity();
+		$detail     = function_exists( 'landtech_selfstorage_format_api_version_probe_admin_html' )
+			? landtech_selfstorage_format_api_version_probe_admin_html( $probe )
+			: '';
 
-		if ( $result['success'] ) {
+		if ( ! empty( $probe['v3_live'] ) ) {
 			add_settings_error(
 				'landtech_selfstorage_messages',
 				'landtech_selfstorage_success',
 				__( 'API connection successful! Your credentials are working correctly.', 'landtech-self-storage-api' ),
 				'success'
 			);
+			if ( '' !== $detail ) {
+				add_settings_error(
+					'landtech_selfstorage_messages',
+					'landtech_selfstorage_version_probe',
+					wp_kses_post( $detail ),
+					'info'
+				);
+			}
 		} else {
-			$error_message = isset( $result['error'] ) ? $result['error'] : __( 'Unknown error occurred', 'landtech-self-storage-api' );
+			$error_message = ! empty( $probe['v3']['error'] )
+				? (string) $probe['v3']['error']
+				: __( 'Unknown error occurred', 'landtech-self-storage-api' );
 			add_settings_error(
 				'landtech_selfstorage_messages',
 				'landtech_selfstorage_error',
@@ -387,12 +397,24 @@ class LandTech_SelfStorage_Admin {
 		}
 
 		$api_client = new LandTech_SelfStorage_API_Client( $api_key, $entity_id );
-		$result     = $api_client->test_connection();
+		$probe      = $api_client->compare_api_version_connectivity();
+		$detail     = function_exists( 'landtech_selfstorage_format_api_version_probe_admin_html' )
+			? landtech_selfstorage_format_api_version_probe_admin_html( $probe )
+			: '';
 
-		if ( $result['success'] ) {
-			wp_send_json_success( array( 'message' => esc_html__( 'API connection successful! Your credentials are working correctly.', 'landtech-self-storage-api' ) ) );
+		if ( ! empty( $probe['v3_live'] ) ) {
+			wp_send_json_success(
+				array(
+					'message' => esc_html__( 'API connection successful! Your credentials are working correctly.', 'landtech-self-storage-api' )
+						. ( '' !== $detail ? $detail : '' ),
+					'probe'   => $probe,
+					'v4_live' => ! empty( $probe['v4_live'] ),
+				)
+			);
 		} else {
-			$error_message = isset( $result['error'] ) ? $result['error'] : esc_html__( 'Unknown error occurred', 'landtech-self-storage-api' );
+			$error_message = ! empty( $probe['v3']['error'] )
+				? (string) $probe['v3']['error']
+				: esc_html__( 'Unknown error occurred', 'landtech-self-storage-api' );
 			/* translators: %s: Error message */
 			wp_send_json_error( array( 'message' => sprintf( esc_html__( 'API connection failed: %s', 'landtech-self-storage-api' ), esc_html( $error_message ) ) ) );
 		}

@@ -3,7 +3,7 @@ Contributors: brelandr
 Tags: self storage, api, landtech, automation, facility management
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -115,6 +115,9 @@ Use the `[landtech_self_storage]` shortcode on any page or post. You can customi
 Example: `[landtech_self_storage show_location="true" show_units="true"]`
 
 = Changelog =
+
+= 1.0.4 =
+* **Test Connection** probes both GET /v3/test and GET /v4/test so you can see whether WebSelfStorage API v4 is live for your API key.
 
 = 1.0.3 =
 * Hide “Want More Features?” upsell on `[landtech_self_storage]` and `[landtech_wss_movein show_upgrade="true"]` when Self Storage API Premium is active.

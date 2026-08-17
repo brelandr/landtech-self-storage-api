@@ -123,12 +123,54 @@ class LandTech_SelfStorage_API_Client {
 	}
 
 	/**
-	 * Test API connection
+	 * Test API connection (default v3).
 	 *
 	 * @return array Response data.
 	 */
 	public function test_connection() {
-		return $this->make_request( '/v3/test' );
+		return $this->test_api_version( 'v3' );
+	}
+
+	/**
+	 * Test connectivity for a specific WSS API path version.
+	 *
+	 * @param string $version `v3` or `v4`.
+	 * @return array Response data from GET /{version}/test.
+	 */
+	public function test_api_version( $version = 'v3' ) {
+		$version = ( 'v4' === $version ) ? 'v4' : 'v3';
+		return $this->make_request( '/' . $version . '/test' );
+	}
+
+	/**
+	 * Probe v3 and v4 test endpoints to determine whether v4 is live for this API key.
+	 *
+	 * @return array{v3:array<string,mixed>,v4:array<string,mixed>,v3_live:bool,v4_live:bool,both_live:bool}
+	 */
+	public function compare_api_version_connectivity() {
+		$v3_result = $this->test_api_version( 'v3' );
+		$v4_result = $this->test_api_version( 'v4' );
+
+		$v3_live = ! empty( $v3_result['success'] );
+		$v4_live = ! empty( $v4_result['success'] );
+
+		return array(
+			'v3'        => array(
+				'live'      => $v3_live,
+				'http_code' => isset( $v3_result['code'] ) ? (int) $v3_result['code'] : 0,
+				'error'     => isset( $v3_result['error'] ) ? (string) $v3_result['error'] : '',
+				'url'       => isset( $v3_result['url'] ) ? (string) $v3_result['url'] : '',
+			),
+			'v4'        => array(
+				'live'      => $v4_live,
+				'http_code' => isset( $v4_result['code'] ) ? (int) $v4_result['code'] : 0,
+				'error'     => isset( $v4_result['error'] ) ? (string) $v4_result['error'] : '',
+				'url'       => isset( $v4_result['url'] ) ? (string) $v4_result['url'] : '',
+			),
+			'v3_live'   => $v3_live,
+			'v4_live'   => $v4_live,
+			'both_live' => $v3_live && $v4_live,
+		);
 	}
 
 	/**
