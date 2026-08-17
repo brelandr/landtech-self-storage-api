@@ -42,6 +42,9 @@ rsync -a --exclude='.cursorrules' --exclude='.cursor/' --exclude='.git/' --exclu
   --exclude='*.log' --exclude='.cache/' --exclude='dist/' --exclude='build/' \
   --exclude='composer.json' --exclude='composer.lock' --exclude='package.json' --exclude='package-lock.json' \
   --exclude='PLUGIN-IDENTIFIER.txt' \
+  --exclude='.landtech-shared-secret.local' \
+  --exclude='.woo-rest-credentials.local' \
+  --exclude='.github-pat.local' \
   "${PLUGIN_ROOT}/" "${TEMP_DIR}/${SLUG}/"
 
 # Strip stray Finder / AppleDouble junk before archiving.
