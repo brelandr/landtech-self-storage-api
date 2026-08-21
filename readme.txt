@@ -3,7 +3,7 @@ Contributors: brelandr
 Tags: self storage, api, landtech, automation, facility management
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -43,7 +43,7 @@ Server-side requests use your **stored API key** and **Entity ID**—nothing is 
 
 = Premium Version =
 
-For reservation forms, multi-facility support, waiting lists, **Self Storage API Gutenberg blocks** (Units, All Units, Reservation, Rental, Waiting List), **API v4 Features** admin, analytics, and **bundled multi-language packages**, see [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/).
+For reservation forms, multi-facility support, waiting lists, **Self Storage API Gutenberg blocks** (Storage Units, Unit Types, All Units, Reservation Form, Rental Form, Waiting List — six blocks in Premium 1.4.4+), **API v4 Features** admin, unit card display options, analytics, and **bundled multi-language packages**, see [Self Storage API Premium](https://landtechwebdesigns.com/product/self-storage-api-premium/).
 
 = Language support =
 
@@ -125,10 +125,13 @@ Full attribute list and Premium shortcode pointer: see **SHORTCODES.md** in the 
 
 = Changelog =
 
+= 1.0.6 =
+* **Documentation:** Premium Gutenberg block list updated to include **Unit Types** (six blocks total in Premium 1.4.4+). Readme and upgrade notice refreshed; no functional changes to the free plugin.
+
 = 1.0.5 =
 * **API v4 compatibility:** Production requests can use WebSelfStorage **v3 or v4** paths. The free plugin’s API client reads the shared `selfstorage_wss_api_version` option (set in Premium **SelfStorage → API v4 Features → API path**), `LANDTECH_SELFSTORAGE_WSS_API_VERSION` in `wp-config.php`, or Premium reservation settings.
 * **Test Connection:** Reports whether v4 is live for your API key and which path version is active for production calls.
-* **Premium-ready foundation:** Documented integration with **Self Storage API Premium** Gutenberg blocks (Storage Units, All Units, Reservation, Rental, Waiting List) and the **API v4 Features** admin screen.
+* **Premium-ready foundation:** Documented integration with **Self Storage API Premium** Gutenberg blocks (Storage Units, Unit Types, All Units, Reservation Form, Rental Form, Waiting List) and the **API v4 Features** admin screen.
 * **Documentation:** **SHORTCODES.md** added; readme updated for v3/v4 switching and block editor workflow.
 
 = 1.0.4 =
@@ -154,6 +157,9 @@ Full attribute list and Premium shortcode pointer: see **SHORTCODES.md** in the 
 * Shortcode support for displaying facility information
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Documentation update: Premium block list now includes **Unit Types** (Premium 1.4.4+). No code changes in the free plugin; safe to update.
 
 = 1.0.5 =
 Adds **WebSelfStorage API v4** path support when Premium (or a wp-config constant) selects v4. Required foundation for Premium **1.4.0** Gutenberg blocks and **API v4 Features**. Update before or with Premium 1.4.0.

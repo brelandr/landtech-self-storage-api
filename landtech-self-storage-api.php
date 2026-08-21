@@ -3,7 +3,7 @@
  * Plugin Name: LandTech Self Storage API
  * Plugin URI: https://wordpress.org/plugins/landtech-self-storage-api/
  * Description: Integrate with the WebSelfStorage API (U-Haul Self-Storage Affiliate Network) to display storage facility information and available units on your WordPress site. Perfect for self storage facility website owners.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: Randy Breland (Land Tech Web Designs, Corp)
  * Author URI: https://landtechwebdesigns.com
  * Contributors: brelandr
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.5' );
+define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.6' );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_FILE', __FILE__ );

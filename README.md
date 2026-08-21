@@ -1,7 +1,7 @@
 # LandTech Self Storage API (Free)
 
 **WordPress.org:** https://wordpress.org/plugins/landtech-self-storage-api/  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **License:** GPLv2 or later
 
 Foundation plugin for the WebSelfStorage API (U-Haul Self-Storage Affiliate Network). Displays facility profile and move-in inventory via shortcodes.
@@ -25,4 +25,4 @@ Default production path is **v3**. **Test Connection** reports whether **v4** is
 
 ## Premium
 
-Premium adds `[selfstorage_*]` shortcodes, five **Self Storage API** blocks, waiting lists, analytics, and full admin documentation under **SelfStorage → Documentation**.
+Premium adds `[selfstorage_*]` shortcodes, six **Self Storage API** Gutenberg blocks (including **Unit Types** in Premium 1.4.4+), waiting lists, analytics, and full admin documentation under **SelfStorage → Documentation**.

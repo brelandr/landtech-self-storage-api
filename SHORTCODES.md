@@ -77,6 +77,6 @@ define( 'LANDTECH_SELFSTORAGE_WSS_API_VERSION', 'v4' );
 
 ## Premium shortcodes and blocks
 
-Premium adds `[selfstorage_units]`, `[selfstorage_all_units]`, `[selfstorage_reservation]`, `[selfstorage_rental]`, `[selfstorage_waiting_list]`, and more — plus **Self Storage API** Gutenberg blocks with per-page **API v4** overrides.
+Premium adds `[selfstorage_units]`, `[selfstorage_unit_types]`, `[selfstorage_all_units]`, `[selfstorage_reservation]`, `[selfstorage_rental]`, `[selfstorage_waiting_list]`, and more — plus six **Self Storage API** Gutenberg blocks (Storage Units, Unit Types, All Units, Reservation Form, Rental Form, Waiting List) with per-page **API v4** overrides.
 
 See Premium **SelfStorage → Documentation** (`BLOCKS.md`, `SHORTCODES.md`, `ADMIN_SETTINGS_GUIDE.md`) when the Premium plugin is installed.
