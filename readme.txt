@@ -1,9 +1,9 @@
-=== LandTech Self Storage API – Automated Storage Management Integration ===
+=== LandTech Self Storage API ===
 Contributors: brelandr
 Tags: self storage, api, landtech, automation, facility management
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.0.6
+Tested up to: 7.2
+Stable tag: 1.0.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -27,7 +27,7 @@ This plugin connects to an external API to display storage facility information 
 
 LandTech Self Storage API is a free foundation plugin that **securely connects your WordPress site to the WebSelfStorage API** (U-Haul Self-Storage Affiliate Network) for **real-time inventory**, facility profile display, and **seamless data sync**. Production API paths can use **v3 or v4** when Premium is active (see *API version* below).
 
-Server-side requests use your **stored API key** and **Entity ID**—nothing is embedded in page source for visitors. Display facility profile data and **move-in / availability inventory** on any page via shortcodes. See **SHORTCODES.md** in the plugin folder for the full shortcode reference.
+Server-side requests use your **stored API key** and **Entity ID**—nothing is embedded in page source for visitors. Display facility profile data and **move-in / availability inventory** on any page via shortcodes (see *Installation* and *FAQ* below).
 
 = Features =
 
@@ -35,7 +35,7 @@ Server-side requests use your **stored API key** and **Entity ID**—nothing is 
 * **Location display:** Address, phone, and hours from the API
 * **Available units:** Move-in inventory (pricing and specs as returned by the API)
 * **Admin:** **LandTech Storage** settings for API key and Entity ID; **Test Connection** validates credentials and probes **v3 and v4** test endpoints
-* **Shortcodes (public):** `[landtech_self_storage]`, `[landtech_wss_movein]`, `[landtech_wss_location_sizes]` (see **SHORTCODES.md**)
+* **Shortcodes (public):** `[landtech_self_storage]`, `[landtech_wss_movein]`, `[landtech_wss_location_sizes]` (details under *Installation* and *FAQ*)
 * **`[wss_api_*]` shortcodes:** Raw JSON wrappers for endpoints—for **administrators** debugging only; do not use on public pages
 * **Responsive CSS** for shortcode output
 * **Translation-ready** — text domain `landtech-self-storage-api`; default strings are English (see *Language support* below)
@@ -63,7 +63,7 @@ For reservation forms, multi-facility support, waiting lists, **Self Storage API
 = Install the plugin =
 
 1. **Upload or install:** Add the plugin folder to `/wp-content/plugins/landtech-self-storage-api/`, *or* in wp-admin go to **Plugins → Add New → Upload Plugin** and select the plugin zip, *or* search for **LandTech Self Storage API** if installing from WordPress.org.
-2. **Activate:** Go to **Plugins**, find **LandTech Self Storage API – Automated Storage Management Integration**, and click **Activate**.
+2. **Activate:** Go to **Plugins**, find **LandTech Self Storage API**, and click **Activate**.
 
 = Configure the API connection =
 
@@ -111,7 +111,7 @@ The free version supports a single facility. For multi-facility support, please 
 
 `define( 'LANDTECH_SELFSTORAGE_WSS_API_VERSION', 'v4' );`
 
-The free plugin’s API client respects the shared version setting when Premium (or the constant) sets it. See **SHORTCODES.md** in this plugin folder.
+The free plugin’s API client respects the shared version setting when Premium (or the constant) sets it.
 
 = How do I display facility information on my site? =
 
@@ -121,9 +121,16 @@ Use the `[landtech_self_storage]` shortcode on any page or post. You can customi
 
 Example: `[landtech_self_storage show_location="true" show_units="true"]`
 
-Full attribute list and Premium shortcode pointer: see **SHORTCODES.md** in the plugin directory (or your copy from GitHub).
+For administrator-only `[wss_api_*]` debug shortcodes, use them only on pages you authored as an administrator; they do not run for lower-privilege authors.
 
 = Changelog =
+
+= 1.0.8 =
+* Security: `[wss_api_*]` and `[landtech_wss_location_sizes]` now require both the viewer and the post author to have `manage_options`, so lower-privilege authors cannot trigger API calls or leak admin-only data when an administrator previews their draft. Thanks to the security reviewer (kta1kri) for responsible disclosure.
+* Compliance: Plugin name in `readme.txt` matches the plugin header; removed manual `load_plugin_textdomain()` (WordPress loads translations automatically); developer shortcode docs moved to `docs/SHORTCODES.md`.
+
+= 1.0.7 =
+* Compatibility: WordPress 7.2 tested; Plugin Check — remove Tested up to from plugin header.
 
 = 1.0.6 =
 * **Documentation:** Premium Gutenberg block list updated to include **Unit Types** (six blocks total in Premium 1.4.4+). Readme and upgrade notice refreshed; no functional changes to the free plugin.
@@ -157,6 +164,12 @@ Full attribute list and Premium shortcode pointer: see **SHORTCODES.md** in the 
 * Shortcode support for displaying facility information
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+Security fix: administrator-only WSS diagnostic shortcodes no longer run when an admin previews another user’s draft. Thanks to security reviewer kta1kri. Update recommended for all sites.
+
+= 1.0.7 =
+Compatibility release: WordPress 7.2 tested; plugin header metadata aligned with Plugin Check.
 
 = 1.0.6 =
 Documentation update: Premium block list now includes **Unit Types** (Premium 1.4.4+). No code changes in the free plugin; safe to update.

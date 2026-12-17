@@ -5,7 +5,7 @@ Free vs Self Storage API Premium
 - Self Storage API Premium: ships pre-built .mo files for multiple locales, RTL CSS, a Language support help document (under SelfStorage → Documentation), Gutenberg blocks, API v4 Features admin, and many more translatable strings for reservations, waiting list, license screens, and all Premium templates. For the full multi-language experience with bundled packages, use Premium: https://landtechwebdesigns.com/product/self-storage-api-premium/
 
 Where to put compiled .mo files
-- WordPress.org language packs: when the plugin is hosted on WordPress.org, translations may be delivered automatically after they are contributed to GlotPress; load_plugin_textdomain must be present (this plugin loads on plugins_loaded).
+- WordPress.org language packs: when the plugin is hosted on WordPress.org, translations are loaded automatically for the text domain (since WordPress 4.6). The plugin header declares Text Domain and Domain Path /languages for bundled .mo files.
 - Manual or custom: wp-content/languages/plugins/landtech-self-storage-api-{locale}.mo
 - Or inside the plugin folder: wp-content/plugins/landtech-self-storage-api/languages/landtech-self-storage-api-{locale}.mo
 

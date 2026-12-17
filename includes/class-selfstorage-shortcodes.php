@@ -176,7 +176,8 @@ class LandTech_SelfStorage_Shortcodes {
 	 * @return string HTML.
 	 */
 	public function display_location_size_codes_table( $atts ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! function_exists( 'landtech_selfstorage_wss_admin_shortcode_allowed' )
+			|| ! landtech_selfstorage_wss_admin_shortcode_allowed() ) {
 			return '';
 		}
 

@@ -3,7 +3,7 @@
  * Plugin Name: LandTech Self Storage API
  * Plugin URI: https://wordpress.org/plugins/landtech-self-storage-api/
  * Description: Integrate with the WebSelfStorage API (U-Haul Self-Storage Affiliate Network) to display storage facility information and available units on your WordPress site. Perfect for self storage facility website owners.
- * Version: 1.0.6
+ * Version: 1.0.8
  * Author: Randy Breland (Land Tech Web Designs, Corp)
  * Author URI: https://landtechwebdesigns.com
  * Contributors: brelandr
@@ -13,7 +13,6 @@
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
- * Tested up to: 7.1
  *
  * @package LandTech_Self_Storage_API
  */
@@ -24,31 +23,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.6' );
+define( 'LANDTECH_SELFSTORAGE_VERSION', '1.0.8' );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LANDTECH_SELFSTORAGE_PLUGIN_FILE', __FILE__ );
 define( 'LANDTECH_SELFSTORAGE_API_BASE_URL', 'https://api.webselfstorage.com' );
 define( 'LANDTECH_SELFSTORAGE_PREMIUM_URL', 'https://landtechwebdesigns.com/product/self-storage-api-premium/' );
 
-/**
- * Load translations from wp-content/languages/plugins/ or the plugin languages/ directory.
- *
- * @return void
- */
-function landtech_selfstorage_load_textdomain() {
-	load_plugin_textdomain(
-		'landtech-self-storage-api',
-		false,
-		dirname( plugin_basename( LANDTECH_SELFSTORAGE_PLUGIN_FILE ) ) . '/languages'
-	);
-}
-add_action( 'plugins_loaded', 'landtech_selfstorage_load_textdomain', 1 );
-
 // Include required files.
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/landtech-wss-api-version.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-selfstorage-api-client.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-selfstorage-admin.php';
+require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/landtech-wss-admin-shortcode-gate.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-selfstorage-shortcodes.php';
 require_once LANDTECH_SELFSTORAGE_PLUGIN_DIR . 'includes/class-landtech-wss-api-shortcodes.php';
 

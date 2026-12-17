@@ -11,7 +11,7 @@ Foundation plugin for the WebSelfStorage API (U-Haul Self-Storage Affiliate Netw
 | File | Contents |
 |------|----------|
 | [readme.txt](readme.txt) | WordPress.org plugin readme (installation, FAQ, changelog) |
-| [SHORTCODES.md](SHORTCODES.md) | Free shortcodes, v3/v4 API path, Premium pointer |
+| [docs/SHORTCODES.md](docs/SHORTCODES.md) | Free shortcodes, v3/v4 API path, Premium pointer |
 
 ## Quick start
 

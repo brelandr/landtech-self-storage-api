@@ -1,0 +1,41 @@
+# Excluded from Plugin Check and WordPress.org deploy packages (see deploy-to-wordpress-org.sh / create-plugin-zip.sh).
+
+.git
+.gitignore
+.gitattributes
+.github
+.cursor
+.cursorrules
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Dev / QA (not shipped on WordPress.org)
+vendor/
+node_modules/
+tests/
+phpunit.xml
+phpcs.xml
+phpcs-security.xml
+composer.json
+composer.lock
+package.json
+package-lock.json
+*.sh
+create-plugin-zip.sh
+deploy-to-wordpress-org.sh
+
+# Root markdown (developer docs; not in SVN zip)
+README.md
+SHORTCODES.md
+docs/
+
+# Local secrets / identifiers
+.landtech-shared-secret.local
+.woo-rest-credentials.local
+.github-pat.local
+PLUGIN-IDENTIFIER.txt
+.env
+.env.*
+*.local

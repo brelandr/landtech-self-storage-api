@@ -64,12 +64,15 @@ class LandTech_WSS_API_Shortcodes {
 	}
 
 	/**
-	 * Whether current user may see raw API output.
+	 * Whether current user may see raw API output in this post context.
+	 *
+	 * Viewer and post author must both have manage_options.
 	 *
 	 * @return bool
 	 */
 	private function user_can_view() {
-		return current_user_can( 'manage_options' );
+		return function_exists( 'landtech_selfstorage_wss_admin_shortcode_allowed' )
+			&& landtech_selfstorage_wss_admin_shortcode_allowed();
 	}
 
 	/**
