@@ -3,7 +3,7 @@ Contributors: brelandr
 Tags: self storage, api, landtech, automation, facility management
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -123,10 +123,15 @@ Example: `[landtech_self_storage show_location="true" show_units="true"]`
 
 For administrator-only `[wss_api_*]` debug shortcodes, use them only on pages you authored as an administrator; they do not run for lower-privilege authors.
 
+**Security research:** Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for reporting that administrator-only `[wss_api_*]` and `[landtech_wss_location_sizes]` shortcodes could run WebSelfStorage API calls (including POST) and expose sensitive JSON when a lower-privilege post author embedded them and an administrator previewed or viewed the post (addressed in 1.0.8).
+
 = Changelog =
 
+= 1.0.9 =
+* Documentation: Consolidated security researcher credit in readme (no functional changes since 1.0.8).
+
 = 1.0.8 =
-* Security: `[wss_api_*]` and `[landtech_wss_location_sizes]` now require both the viewer and the post author to have `manage_options`, so lower-privilege authors cannot trigger API calls or leak admin-only data when an administrator previews their draft. Thanks to the security reviewer (kta1kri) for responsible disclosure.
+* Security: `[wss_api_*]` and `[landtech_wss_location_sizes]` now require both the viewer and the post author to have `manage_options`, so lower-privilege authors cannot trigger API calls or leak admin-only data when an administrator previews their draft.
 * Compliance: Plugin name in `readme.txt` matches the plugin header; removed manual `load_plugin_textdomain()` (WordPress loads translations automatically); developer shortcode docs moved to `docs/SHORTCODES.md`.
 
 = 1.0.7 =
@@ -165,8 +170,11 @@ For administrator-only `[wss_api_*]` debug shortcodes, use them only on pages yo
 
 == Upgrade Notice ==
 
+= 1.0.9 =
+Readme update: consolidated thank-you to security researcher kta1kri. If you are below 1.0.8, update for administrator shortcode hardening.
+
 = 1.0.8 =
-Security fix: administrator-only WSS diagnostic shortcodes no longer run when an admin previews another user’s draft. Thanks to security reviewer kta1kri. Update recommended for all sites.
+Security fix: administrator-only WSS diagnostic shortcodes no longer run when an admin previews another user’s draft. Update recommended for all sites.
 
 = 1.0.7 =
 Compatibility release: WordPress 7.2 tested; plugin header metadata aligned with Plugin Check.
